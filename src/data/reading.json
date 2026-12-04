@@ -1,6 +1,13 @@
 {
-  "syncedAt": "2026-12-03T20:48:07.885Z",
+  "syncedAt": "2026-12-04T10:28:57.385Z",
   "books": [
+    {
+      "id": "3300041055",
+      "title": "马克思为什么是对的",
+      "author": "特里·伊格尔顿",
+      "cover": "https://cdn.weread.qq.com/weread/cover/35/cpPlatform_qaJVYd4vCRiitm8dBPm9Uz/t6_cpPlatform_qaJVYd4vCRiitm8dBPm9Uz.jpg",
+      "url": "https://weread.qq.com/web/reader/c2f32880813ab7689g0152eb"
+    },
     {
       "id": "3300230766",
       "title": "天幕红尘（《遥远的救世主》姊妹篇）",
