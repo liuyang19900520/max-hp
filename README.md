@@ -1,6 +1,6 @@
 # max-hp
 
-Max's personal homepage: portfolio and resume. A **fully static site** — no server, no database. The only runtime dependencies are `next`, `react` and `react-dom`.
+Maxwell's personal homepage: portfolio and resume. A **fully static site** — no server, no database. The only runtime dependencies are `next`, `react` and `react-dom`.
 
 ## Development
 
@@ -55,13 +55,14 @@ URLs returned by WeRead, with a title fallback if an image becomes unavailable.
 
 ## Deployment
 
-Vercel, with no CI configuration files:
+Vercel deployment is configured with GitHub Actions:
 
 | Event               | Result                                      |
 | ------------------- | ------------------------------------------- |
-| PR merged into main | Production deployment                       |
-| Push to any branch  | Preview deployment with its own URL         |
+| Push to `main`      | `.github/workflows/deploy-vercel.yml` deploys to production |
 | Pull request opened | Vercel bot posts the preview link on the PR |
+
+The production workflow requires a GitHub Actions repository secret named `VERCEL_TOKEN` with access to the Vercel account that owns `max-hp`.
 
 Environment variables are configured in the Vercel dashboard. Every variable is prefixed `NEXT_PUBLIC_` and gets inlined into the client bundle, so **never put secrets there** — a static site has nowhere to hide them.
 
