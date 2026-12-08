@@ -24,7 +24,7 @@ export interface Project {
   /** Architecture diagram path, relative to public/; the section is hidden when omitted */
   architectureImage?: string;
   /** Live project URL */
-  externalUrl: string;
+  externalUrl?: string;
   /** Label of the modal's link button, defaults to "Visit Project" */
   ctaLabel?: string;
   /** Card icon */
@@ -36,6 +36,43 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    id: 'arinoa',
+    title: 'Arinoa',
+    subtitle: 'On-Device Beauty Camera for iPhone',
+    description:
+      'A real-time beauty camera that keeps image processing on your iPhone, with no account, ads, network connection, or data collection.',
+    detailDescription:
+      'Arinoa is a real-time beauty camera for iPhone. Camera effects are processed on device, and photos and videos stay under your control. The app works without an account or network connection and includes no ads or data collection.',
+    techStack: ['iOS', 'Swift', 'SwiftUI', 'Metal', 'AVFoundation'],
+    features: [
+      '✨ Real-Time Beauty Effects - Preview looks as you capture photos and video',
+      '📱 On-Device Processing - Camera effects run locally on iPhone',
+      '🔒 Private by Design - No account, network connection, ads, or data collection',
+      '🎥 Photo and Video Capture - Save captures directly to your photo library',
+    ],
+    externalUrl: 'https://github.com/liuyang19900520/arinoa',
+    ctaLabel: 'View on GitHub',
+    emoji: '📸',
+  },
+  {
+    id: 'anwu-face',
+    title: 'Anwu Face',
+    subtitle: 'Private Photo Curation Automation',
+    description:
+      'A scheduled workflow that uses face matching to find selected people in photo updates, archive matches, and send private notifications.',
+    detailDescription:
+      'Anwu Face is a personal photo curation workflow. It checks new photo updates on a schedule, uses face matching to find selected people, saves matching photos to organized cloud folders, and sends a private notification. It runs with GitHub Actions instead of a dedicated server.',
+    techStack: ['Python', 'InsightFace', 'GitHub Actions', 'Google Drive', 'LINE'],
+    features: [
+      '🗓️ Scheduled Checks - Process new photo updates automatically',
+      '🧠 Face Matching - Find photos that match selected reference images',
+      '☁️ Organized Archive - Store matches in dated cloud folders',
+      '🔔 Private Notifications - Get a message when new matches are ready',
+      '⚙️ Serverless Workflow - Runs on GitHub Actions without a dedicated server',
+    ],
+    emoji: '🖼️',
+  },
   {
     id: 'nba-ai-agent',
     title: 'NBA AI Agent',
