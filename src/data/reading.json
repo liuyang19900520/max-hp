@@ -1,6 +1,13 @@
 {
-  "syncedAt": "2026-12-08T06:56:33.858Z",
+  "syncedAt": "2026-12-09T05:13:18.303Z",
   "books": [
+    {
+      "id": "23523085",
+      "title": "人生十论",
+      "author": "钱穆",
+      "cover": "https://cdn.weread.qq.com/weread/cover/88/yuewen_23523085/t6_yuewen_235230851689842913.jpg",
+      "url": "https://weread.qq.com/web/reader/e58325a07166ef0de58badd"
+    },
     {
       "id": "3300041055",
       "title": "马克思为什么是对的",
