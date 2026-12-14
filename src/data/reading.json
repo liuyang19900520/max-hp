@@ -1,6 +1,13 @@
 {
-  "syncedAt": "2026-12-13T08:56:27.007Z",
+  "syncedAt": "2026-12-14T09:16:10.650Z",
   "books": [
+    {
+      "id": "40400963",
+      "title": "茶馆（人文社·语文阅读推荐丛书）",
+      "author": "老舍",
+      "cover": "https://cdn.weread.qq.com/weread/cover/94/YueWen_40400963/t6_YueWen_40400963.jpg",
+      "url": "https://weread.qq.com/web/reader/924321a0726878439242809"
+    },
     {
       "id": "3300201769",
       "title": "半小时讲透博弈论（轻思维）",
