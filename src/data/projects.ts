@@ -1,6 +1,8 @@
 export interface Project {
   id: string;
   title: string;
+  subtitle: string;
+  platforms?: string[];
   description: string;
   techStack: string[];
   features: string[];
@@ -11,17 +13,26 @@ export interface Project {
   designDecisions?: string[];
 }
 
-export const featured = {
-  title: 'MVB&Kings',
-  subtitle: 'NBA Games with Friends',
-  description: '和朋友选球员，赛后按真实比赛数据计分。查看好友排名，回顾个人战绩。',
-  url: 'https://nbagames.liuyang19900520.com/',
-};
-
 export const projects: Project[] = [
+  {
+    id: 'mvb-kings',
+    title: 'MVB&Kings',
+    subtitle: 'NBA Games with Friends',
+    description: '和朋友选球员，赛后按真实比赛数据计分。查看好友排名，回顾个人战绩。',
+    externalUrl: 'https://nbagames.liuyang19900520.com/',
+    ctaLabel: '打开网页版',
+    platforms: ['微信小程序 · 开发版', 'iOS · 已上传 TestFlight'],
+    techStack: ['Taro', 'React', 'TypeScript', 'PostgreSQL'],
+    features: [
+      '创建或加入房间，和朋友各自选出球员组成阵容。',
+      '比赛结束后，按球员在真实 NBA 比赛中的表现结算分数。',
+      '在排行榜上比较得分，打开历史记录回看个人战绩。',
+    ],
+  },
   {
     id: 'arinoa',
     title: 'Arinoa',
+    subtitle: 'iOS · 实时影像',
     description: '在 iPhone 上实时预览美颜效果，照片和视频都在本机处理。',
     techStack: ['iOS', 'Swift', 'SwiftUI', 'Metal', 'AVFoundation'],
     features: [
@@ -34,6 +45,7 @@ export const projects: Project[] = [
   {
     id: 'anwu-face',
     title: 'Anwu Face',
+    subtitle: '自动化 · 照片归档',
     description: '从更新的照片里找出指定人物，按日期归档并私信提醒。',
     techStack: ['Python', 'InsightFace', 'GitHub Actions', 'Google Drive', 'LINE'],
     features: [
@@ -45,6 +57,7 @@ export const projects: Project[] = [
   {
     id: 'nba-ai-agent',
     title: 'NBA AI Agent',
+    subtitle: 'AI · 篮球分析',
     description: '用 AI 分析 NBA 比赛数据，预测胜负并给出阵容建议。',
     techStack: ['Next.js', 'LangChain', 'LangSmith', 'Python', 'FastAPI', 'AWS'],
     features: [
@@ -62,6 +75,7 @@ export const projects: Project[] = [
   {
     id: 'words-maker',
     title: 'WordsMaker',
+    subtitle: '语言工具 · 生词提取',
     description: '从英文论文和教材的 PDF 中提取生词，同步到欧路词典。',
     techStack: [
       'Next.js',
@@ -88,6 +102,7 @@ export const projects: Project[] = [
   {
     id: 'kage-loop',
     title: 'Kage Loop',
+    subtitle: 'iOS · 视频跟读',
     description: '循环播放一小段视频，练习跟读、听力或扒谱。',
     techStack: ['iOS', 'Swift', 'SwiftUI', 'AVFoundation'],
     features: [

@@ -25,23 +25,28 @@ npm run dev      # http://localhost:3001
 ```
 src/
 ├── app/            layout.tsx + page.tsx (single page)
-├── components/     Portfolio / ResumeMenu / ReadingShelf
+├── components/     Header / Portfolio / ReadingShelf / ResumeMenu / GitHub
 ├── data/           projects.ts  <- portfolio data source
 └── styles/         globals.css
 
 public/
+├── work/          project illustrations (WebP)
 ├── *.png           architecture diagrams
 └── resume/         resume PDFs / HTML
 ```
 
 ## Adding a project
 
-Edit `src/data/projects.ts` only — append an entry to the `projects` array and the UI picks it up; no component changes needed. The featured NBA project and its verified web entrance live in the same file. Put architecture diagrams in `public/` and set `architectureImage` to a path starting with `/`.
+Append to `projects` in `src/data/projects.ts` and add `public/work/<id>.webp`.
+The first project is selected on arrival. The tab strip supports arrows, Home and End.
+Technical examples in `Portfolio.tsx` link to a project by ID. Keep the referenced
+IDs when reordering projects. The optional `platforms` strings are status labels only.
+Use `externalUrl` for the verified destination.
 
 ## Reading shelf
 
 The static shelf shows only public books currently marked finished in the WeRead shelf,
-not lifetime reading totals. Swipe or use the arrow buttons to browse. The last successful
+not lifetime reading totals. Search locally by title or author. Swipe or use the arrow buttons to browse. The last successful
 sync time is shown in Japan time. After 48 hours without an update, a warning appears
 without requiring another build. Reduced motion disables smooth scrolling.
 

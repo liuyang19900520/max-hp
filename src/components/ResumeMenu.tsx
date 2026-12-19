@@ -43,7 +43,7 @@ export default function ResumeMenu() {
         aria-expanded={open}
         aria-controls="resumes"
       >
-        个人简历
+        简历
         <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
           <path d="m2 5 6 6 6-6" stroke="currentColor" strokeWidth="1.6" fill="none" />
         </svg>

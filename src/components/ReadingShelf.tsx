@@ -25,7 +25,7 @@ function Snapshot() {
   return (
     <div className="snapshot">
       <p>
-        微信读书 · 书架中公开且标记为读完的书 <strong>{reading.books.length}</strong> 本
+        微信读书 · 公开且标记为读完 <strong>{reading.books.length}</strong> 本
       </p>
       <p>
         快照 <time dateTime={reading.syncedAt}>{updated} JST</time>
@@ -40,7 +40,8 @@ function Book({ book }: { book: (typeof reading.books)[number] }) {
   const content = (
     <>
       <span className="cover">
-        {book.cover && !failed ? (
+        <span aria-hidden="true">{book.title}</span>
+        {book.cover && !failed && (
           <Image
             src={book.cover}
             alt=""
@@ -49,8 +50,6 @@ function Book({ book }: { book: (typeof reading.books)[number] }) {
             onError={() => setFailed(true)}
             referrerPolicy="no-referrer"
           />
-        ) : (
-          <span aria-hidden="true">{book.title}</span>
         )}
       </span>
       <strong title={book.title}>{book.title}</strong>
@@ -68,6 +67,13 @@ function Book({ book }: { book: (typeof reading.books)[number] }) {
 
 export default function ReadingShelf() {
   const shelf = useRef<HTMLDivElement>(null);
+  const [query, setQuery] = useState('');
+  const term = query.trim().toLowerCase();
+  const books = term
+    ? reading.books.filter((book) =>
+        [book.title, book.author].some((t) => t.toLowerCase().includes(term))
+      )
+    : reading.books;
   function move(direction: number) {
     const el = shelf.current;
     if (!el) return;
@@ -79,13 +85,13 @@ export default function ReadingShelf() {
   }
 
   return (
-    <section id="reading" aria-labelledby="reading-title">
-      <div className="shelf-top">
-        <h2 className="section-title" id="reading-title">
+    <section className="chapter" id="reading" aria-labelledby="reading-title">
+      <div className="heading">
+        <h2 id="reading-title">
           书架 <span lang="en">Bookshelf</span>
         </h2>
-        {reading.books.length > 0 && (
-          <div>
+        {books.length > 0 && (
+          <div className="pager">
             <button aria-label="上一组书" onClick={() => move(-1)}>
               ←
             </button>
@@ -95,12 +101,42 @@ export default function ReadingShelf() {
           </div>
         )}
       </div>
-      <Snapshot />
-      <a className="skip" href="#bottom">
+      <div className="shelf-tools">
+        <Snapshot />
+        <label className="search">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            fill="none"
+            strokeWidth="1.8"
+            aria-hidden="true"
+          >
+            <circle cx="10" cy="10" r="7" />
+            <path d="m15 15 6 6" />
+          </svg>
+          <input
+            type="search"
+            aria-label="搜索书名或作者"
+            placeholder="搜索书名或作者"
+            value={query}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              shelf.current?.scrollTo({ left: 0, behavior: 'instant' });
+            }}
+          />
+        </label>
+      </div>
+      <p role="status">
+        {term &&
+          (books.length ? '找到 ' + books.length + ' 本书' : '没有匹配的书，换个书名或作者试试。')}
+      </p>
+      <a className="skip" href="#contact">
         跳过书架
       </a>
       <div ref={shelf} className="shelf" tabIndex={0} role="region" aria-label="横向滚动浏览书架">
-        {reading.books.map((book) => (
+        {books.map((book) => (
           <Book key={book.id} book={book} />
         ))}
       </div>
