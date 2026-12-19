@@ -25,7 +25,7 @@ npm run dev      # http://localhost:3001
 ```
 src/
 ├── app/            layout.tsx + page.tsx (single page)
-├── components/     NextLogo / Portfolio / ResumeMenu
+├── components/     Portfolio / ResumeMenu / ReadingShelf
 ├── data/           projects.ts  <- portfolio data source
 └── styles/         globals.css
 
@@ -36,14 +36,18 @@ public/
 
 ## Adding a project
 
-Edit `src/data/projects.ts` only — append an entry to the `projects` array and the UI picks it up; no component changes needed. Field documentation lives in that file. Put architecture diagrams in `public/` and set `architectureImage` to a path starting with `/`.
+Edit `src/data/projects.ts` only — append an entry to the `projects` array and the UI picks it up; no component changes needed. The featured NBA project and its verified web entrance live in the same file. Put architecture diagrams in `public/` and set `architectureImage` to a path starting with `/`.
 
 ## Reading shelf
 
-The homepage ends with a looping, horizontally scrollable shelf of public finished
-WeRead books, including cover images. It supports touch, arrow buttons, and slow
-automatic scrolling; hover or keyboard focus pauses it. Reduced-motion preferences
-disable automatic scrolling by default.
+The static shelf shows only public books currently marked finished in the WeRead shelf,
+not lifetime reading totals. Swipe or use the arrow buttons to browse. The last successful
+sync time is shown in Japan time. After 48 hours without an update, a warning appears
+without requiring another build. Reduced motion disables smooth scrolling.
+
+Test the sync without a real account with `node --test scripts/sync-weread.test.mjs`.
+The release notice `upgrade_info` is advisory. HTTP errors, business errors, malformed
+data and ambiguous empty responses leave the previous snapshot intact.
 
 `npm run sync:reading` refreshes `src/data/reading.json` using a private
 `WEREAD_API_KEY` environment variable. Only display fields from explicitly public,

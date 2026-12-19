@@ -2,25 +2,15 @@ import type { Metadata } from 'next';
 import '@/styles/globals.css';
 
 export const metadata: Metadata = {
-  title: "Maxwell's RobotLife",
-  description: 'Personal showcase of projects and tools.',
+  title: '刘洋 Liu Yang · Maxwell’s RobotLife',
+  description: '刘洋的软件作品与读书记录。浏览项目、微信读书公开书架和个人简历。',
+  icons: { icon: '/sprig.svg' },
 };
 
-export const viewport = {
-  width: 'device-width',
-  initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
-};
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className="antialiased">{children}</body>
+    <html lang="zh-CN">
+      <body>{children}</body>
     </html>
   );
 }
