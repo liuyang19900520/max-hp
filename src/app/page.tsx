@@ -1,41 +1,67 @@
-import NextLogo from '@/components/NextLogo';
+import Image from 'next/image';
+import Header from '@/components/Header';
 import Portfolio from '@/components/Portfolio';
-import ResumeMenu from '@/components/ResumeMenu';
-import ToolkitMenu from '@/components/ToolkitMenu';
+import GitHub from '@/components/GitHub';
 import ReadingShelf from '@/components/ReadingShelf';
 
 export default function Home() {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex min-w-0 w-full max-w-2xl flex-col gap-8 row-start-2 items-center sm:items-start">
-        <NextLogo />
-        <ul className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            This is a small project for personal learning purposes.
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              System.out.println(&quot;Hello, World!&quot;);
-            </code>
-          </li>
-          <li>A journey of a thousand miles begins with a single step</li>
-        </ul>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <ResumeMenu />
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href={process.env.NEXT_PUBLIC_BLOG_URL || 'https://liuyang19900520.github.io/'}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Blogs
-          </a>
-          <ToolkitMenu />
+    <>
+      <a className="skip" href="#work">
+        跳至作品
+      </a>
+      <Header />
+      <main id="top">
+        <section className="hero" aria-labelledby="name">
+          <Image className="sea" priority src="/tide.webp" alt="" width={1983} height={793} />
+          <div className="wrap">
+            <div className="identity">
+              <p className="role">
+                <i /> 软件工程师 <span lang="en">Software Engineer</span>
+              </p>
+              <h1 id="name">
+                Liu Yang <span>刘洋</span>
+              </h1>
+              <p className="bio">
+                我开发 iOS 应用和云端服务。为了和朋友一起看球，我做了一款按真实赛况计分的 NBA
+                选人游戏。
+              </p>
+              <div className="actions">
+                <a className="primary" href="#work">
+                  查看作品 <span aria-hidden="true">↓</span>
+                </a>
+                <GitHub label="GitHub" />
+              </div>
+            </div>
+          </div>
+        </section>
+        <div className="wrap">
+          <Portfolio />
+          <ReadingShelf />
         </div>
-
-        <Portfolio />
-        <ReadingShelf />
       </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center"></footer>
-    </div>
+      <section id="contact" aria-labelledby="contact-title">
+        <div className="wrap">
+          <h2 id="contact-title">
+            联系我 <span lang="en">Contact</span>
+          </h2>
+          <div className="reach">
+            <p>
+              想聊聊某个项目？
+              <br />
+              欢迎来 GitHub 交流。
+            </p>
+            <GitHub label="访问 GitHub 主页" />
+          </div>
+          <footer>
+            <span>© Liu Yang · Maxwell’s RobotLife</span>
+            <a href="https://wallet.liuyang19900520.com/" target="_blank" rel="noopener noreferrer">
+              工具箱 · Web3 Wallet ↗
+            </a>
+            <a href="#top">回到顶部 ↑</a>
+          </footer>
+        </div>
+      </section>
+    </>
   );
 }

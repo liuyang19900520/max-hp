@@ -1,110 +1,82 @@
-/**
- * Portfolio data source.
- *
- * To add a project, append an entry to the array below — the UI renders it
- * automatically and no component changes are needed. Put architecture
- * diagrams in public/ and set architectureImage to a path starting with "/".
- */
-
 export interface Project {
-  /** Unique identifier, used as the React key */
   id: string;
-  /** Project name */
   title: string;
-  /** One-line tagline */
   subtitle: string;
-  /** Card blurb (clamped to two lines) */
+  platforms?: string[];
   description: string;
-  /** Full description shown in the detail modal */
-  detailDescription: string;
-  /** Tech stack; the card shows only the first three */
   techStack: string[];
-  /** Key feature list */
   features: string[];
-  /** Architecture diagram path, relative to public/; the section is hidden when omitted */
   architectureImage?: string;
-  /** Live project URL */
   externalUrl?: string;
-  /** Label of the modal's link button, defaults to "Visit Project" */
   ctaLabel?: string;
-  /** Card icon */
-  emoji: string;
-  /** App icon path relative to public/; replaces the emoji when set */
   iconImage?: string;
-  /** Notable design decisions, optional */
   designDecisions?: string[];
 }
 
 export const projects: Project[] = [
   {
+    id: 'mvb-kings',
+    title: 'MVB&Kings',
+    subtitle: 'NBA Games with Friends',
+    description: '和朋友选球员，赛后按真实比赛数据计分。查看好友排名，回顾个人战绩。',
+    externalUrl: 'https://nbagames.liuyang19900520.com/',
+    ctaLabel: '打开网页版',
+    platforms: ['微信小程序 · 开发版', 'iOS · 已上传 TestFlight'],
+    techStack: ['Taro', 'React', 'TypeScript', 'PostgreSQL'],
+    features: [
+      '创建或加入房间，和朋友各自选出球员组成阵容。',
+      '比赛结束后，按球员在真实 NBA 比赛中的表现结算分数。',
+      '在排行榜上比较得分，打开历史记录回看个人战绩。',
+    ],
+  },
+  {
     id: 'arinoa',
     title: 'Arinoa',
-    subtitle: 'On-Device Beauty Camera for iPhone',
-    description:
-      'A real-time beauty camera that keeps image processing on your iPhone, with no account, ads, network connection, or data collection.',
-    detailDescription:
-      'Arinoa is a real-time beauty camera for iPhone. Camera effects are processed on device, and photos and videos stay under your control. The app works without an account or network connection and includes no ads or data collection.',
+    subtitle: 'iOS · 实时影像',
+    description: '在 iPhone 上实时预览美颜效果，照片和视频都在本机处理。',
     techStack: ['iOS', 'Swift', 'SwiftUI', 'Metal', 'AVFoundation'],
     features: [
-      '✨ Real-Time Beauty Effects - Preview looks as you capture photos and video',
-      '📱 On-Device Processing - Camera effects run locally on iPhone',
-      '🔒 Private by Design - No account, network connection, ads, or data collection',
-      '🎥 Photo and Video Capture - Save captures directly to your photo library',
+      '取景时就能看到美颜效果，拍照和录像都可以直接保存到相册。',
+      '无需账号或网络连接，没有广告，也不收集个人数据。',
     ],
     externalUrl: 'https://github.com/liuyang19900520/arinoa',
-    ctaLabel: 'View on GitHub',
-    emoji: '📸',
+    ctaLabel: '在 GitHub 查看',
   },
   {
     id: 'anwu-face',
     title: 'Anwu Face',
-    subtitle: 'Private Photo Curation Automation',
-    description:
-      'A scheduled workflow that uses face matching to find selected people in photo updates, archive matches, and send private notifications.',
-    detailDescription:
-      'Anwu Face is a personal photo curation workflow. It checks new photo updates on a schedule, uses face matching to find selected people, saves matching photos to organized cloud folders, and sends a private notification. It runs with GitHub Actions instead of a dedicated server.',
+    subtitle: '自动化 · 照片归档',
+    description: '从更新的照片里找出指定人物，按日期归档并私信提醒。',
     techStack: ['Python', 'InsightFace', 'GitHub Actions', 'Google Drive', 'LINE'],
     features: [
-      '🗓️ Scheduled Checks - Process new photo updates automatically',
-      '🧠 Face Matching - Find photos that match selected reference images',
-      '☁️ Organized Archive - Store matches in dated cloud folders',
-      '🔔 Private Notifications - Get a message when new matches are ready',
-      '⚙️ Serverless Workflow - Runs on GitHub Actions without a dedicated server',
+      '定时检查新照片，与设定的参考图进行人脸匹配。',
+      '将匹配的照片按日期存入云端文件夹，完成后通过 LINE 发送私人通知。',
+      '通过 GitHub Actions 定时运行，无需常驻服务器。',
     ],
-    emoji: '🖼️',
   },
   {
     id: 'nba-ai-agent',
     title: 'NBA AI Agent',
-    subtitle: 'AI-Powered Basketball Analytics',
-    description:
-      'An intelligent NBA analysis agent built with LangChain, capable of game predictions, lineup optimization, and real-time stats analysis.',
-    detailDescription:
-      'This NBA AI Agent leverages Large Language Models and the LangChain framework to provide intelligent basketball analytics. The agent can predict game outcomes, optimize team lineups using AI-driven analysis, and provide real-time leaderboard tracking. It integrates with NBA statistics APIs and uses LangSmith for monitoring and debugging agent performance.',
+    subtitle: 'AI · 篮球分析',
+    description: '用 AI 分析 NBA 比赛数据，预测胜负并给出阵容建议。',
     techStack: ['Next.js', 'LangChain', 'LangSmith', 'Python', 'FastAPI', 'AWS'],
     features: [
-      '🏀 AI Game Prediction - Predict NBA game results using multi-factor analysis',
-      '📊 1-Click Lineup Optimizer - AI-powered optimal lineup suggestions',
-      '🏆 Real-time Leaderboard - Player and team performance tracking',
-      '🤖 Agent Monitoring - LangSmith integration for performance debugging',
+      '综合多项比赛数据预测胜负，提供阵容优化建议。',
+      '跟踪球员和球队的表现，实时更新排行榜。',
+      '用 LangSmith 监测模型表现并调试调用过程。',
     ],
     architectureImage: '/nba-agent-architecture.png',
     externalUrl: 'https://nba-game.liuyang19900520.com/',
-    emoji: '🏀',
     designDecisions: [
-      'LangChain Agent framework for flexible tool orchestration',
-      'LangSmith integration for production monitoring & debugging',
-      'FastAPI backend with async endpoints for AI inference',
+      'LangChain Agent 负责编排分析工具，FastAPI 异步处理模型推理请求。',
+      '用 LangSmith 在生产环境跟踪和调试每次调用。',
     ],
   },
   {
     id: 'words-maker',
     title: 'WordsMaker',
-    subtitle: 'Automated Vocabulary Extraction Tool',
-    description:
-      'An automated English vocabulary extraction tool for learners who read academic papers or textbooks. Upload a PDF, specify a page range, and get new words imported to your study list.',
-    detailDescription:
-      'WordsMaker is designed for English learners who regularly read academic papers or textbooks. Upload a PDF, specify a page range, and the system automatically: OCRs each page using Google Vision API, processes the extracted text with NLP (spaCy for named-entity recognition, NLTK for POS-tagging and lemmatization) to extract meaningful vocabulary — filtering stopwords, punctuation, and proper nouns, stores word frequencies in DynamoDB building a personal frequency corpus over time, and deduplicates against your existing Eudic study list importing only new words — so you never add duplicates.',
+    subtitle: '语言工具 · 生词提取',
+    description: '从英文论文和教材的 PDF 中提取生词，同步到欧路词典。',
     techStack: [
       'Next.js',
       'Python',
@@ -115,43 +87,32 @@ export const projects: Project[] = [
       'GitHub Actions',
     ],
     features: [
-      '📄 PDF OCR Processing - Upload PDFs and OCR each page via Google Vision API',
-      '🧠 NLP Vocabulary Extraction - spaCy NER + NLTK POS-tagging & lemmatization for meaningful words',
-      '📊 Personal Frequency Corpus - DynamoDB-backed word frequency tracking over time',
-      '🔄 Eudic Deduplication - Auto-dedup against your study list, import only new words',
-      '☁️ Serverless Architecture - Lambda + Function URL keeps costs near zero',
-      '🏗️ Infrastructure as Code - Terraform with S3 state, fully automated CI/CD',
+      '上传 PDF 并指定页码，通过 Google Vision API 识别文字。',
+      '用 spaCy 和 NLTK 识别实体、标注词性、还原词形，过滤停用词、标点和专有名词。',
+      '用 DynamoDB 记录个人词频，与欧路词典的学习列表去重后导入新词。',
     ],
     architectureImage: '/words-marker-architecture.png',
     externalUrl: 'https://master.do1usm8cu9yli.amplifyapp.com/',
-    emoji: '📚',
     designDecisions: [
-      'Serverless-first: Lambda + Function URL keeps costs near zero at low usage',
-      'Monorepo with separate frontend/backend/infra concerns',
-      'Infrastructure-as-Code via Terraform with state in S3',
-      'Secrets managed in AWS Secrets Manager, never in source code',
-      'CI/CD fully automated: GitHub Actions for backend (Docker → ECR → Lambda), Amplify for frontend',
+      '通过 Lambda 函数 URL 提供服务，按使用量计费。',
+      '同一仓库分别维护前端、后端和基础设施，使用 Terraform 管理资源，AWS Secrets Manager 管理密钥。',
+      '后端由 GitHub Actions 构建 Docker 镜像并经 ECR 部署到 Lambda，前端通过 Amplify 部署。',
     ],
   },
   {
     id: 'kage-loop',
     title: 'Kage Loop',
-    subtitle: 'A-B Repeat Video Player for iOS',
-    description:
-      'A minimalist iOS video player built for one thing: repeating a section of a video until you have got it. Ideal for shadowing, language learning and music transcription.',
-    detailDescription:
-      'Kage Loop is a minimalist video player built for one thing: repeating a section of a video until you have got it. It is perfect for shadowing practice, language learning, music transcription, or drilling any passage that needs repetition. Videos play straight from your photo library and are never copied or uploaded.',
+    subtitle: 'iOS · 视频跟读',
+    description: '循环播放一小段视频，练习跟读、听力或扒谱。',
     techStack: ['iOS', 'Swift', 'SwiftUI', 'AVFoundation'],
     features: [
-      '🔁 A-B Repeat - Mark a start and an end point and playback loops between them until you cancel; both points show on the scrubber',
-      '📝 Word Lists - Jot down words as you practice, one list per video, with on-device translations; your notes outlive your videos',
-      '📂 Playlists - Group related videos and name them; episodes sort the way you read them (02 before 10)',
-      '⏩ Playback Built for Practice - Speed 0.8x to 1.2x with natural pitch, tap to jump 3s, resume where you left off, audio on a locked screen',
-      '🔒 Completely Private - No account, no network requests, no analytics, no ads',
+      '在进度条上标记 A、B 两点，循环播放选定片段。',
+      '为每个视频单独记单词，使用设备上的翻译功能。删除视频后仍保留笔记。',
+      '按文件名自然排序，支持播放列表、0.8 到 1.2 倍变速、保持音高、快进或快退三秒、断点续播和锁屏播放。',
+      '直接读取本地相册，不复制或上传视频。无需注册或联网，也没有广告或行为追踪。',
     ],
     externalUrl: 'https://apps.apple.com/jp/app/kage-loop/id6806611473',
-    ctaLabel: 'Download on the App Store',
-    emoji: '🔁',
+    ctaLabel: '在 App Store 查看',
     iconImage: '/kage-loop-icon.png',
   },
 ];
