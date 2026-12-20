@@ -2,15 +2,13 @@ import type { Metadata } from 'next';
 import '@/styles/globals.css';
 
 export const metadata: Metadata = {
-  title: "Maxwell's RobotLife",
-  description: 'Personal showcase of projects and tools.',
+  title: 'Ashwell | Software Engineer & Technical Lead',
+  description: 'Enterprise engineering, independent apps and AI experiments by Ashwell.',
 };
 
 export const viewport = {
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
 };
 
 export default function RootLayout({
@@ -19,7 +17,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className="dark">
       <body className="antialiased">{children}</body>
     </html>
   );
