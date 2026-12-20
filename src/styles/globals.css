@@ -3,20 +3,20 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+  --background: #080d16;
+  --foreground: #edf3f8;
+  --accent: #68b5ad;
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.accent,
+nav a:hover,
+nav button:hover {
+  color: var(--accent);
 }
-
 body {
   color: var(--foreground);
-  background: var(--background);
+  background:
+    radial-gradient(ellipse 65% 560px at 72% 12%, #10243b, transparent), var(--background);
   font-family: Arial, Helvetica, sans-serif;
 }
 

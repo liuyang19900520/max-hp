@@ -28,6 +28,7 @@ function ProjectIcon({
 }
 
 export default function Portfolio() {
+  const [filter, setFilter] = useState('All');
   const [selectedItem, setSelectedItem] = useState<Project | null>(null);
   const [fullscreenImage, setFullscreenImage] = useState<string | null>(null);
 
@@ -64,58 +65,62 @@ export default function Portfolio() {
 
   return (
     <>
-      {/* Portfolio Section */}
-      <div className="w-full max-w-2xl mt-4">
-        <h3 className="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-4 text-center sm:text-left">
-          Personal Works
-        </h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {projects.map((item) => (
-            <button
-              key={item.id}
-              onClick={() => setSelectedItem(item)}
-              className="group relative overflow-hidden rounded-2xl border border-black/[.08] dark:border-white/[.145] bg-white/50 dark:bg-white/[.04] backdrop-blur-sm p-5 text-left transition-all duration-300 hover:shadow-lg hover:shadow-black/5 dark:hover:shadow-white/5 hover:border-black/20 dark:hover:border-white/30 hover:-translate-y-1 cursor-pointer"
-            >
-              {/* Gradient accent line */}
-              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-500 via-red-500 to-purple-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-
-              <div className="flex items-start gap-3">
-                <ProjectIcon project={item} className="text-3xl" size={32} />
-                <div className="flex-1 min-w-0">
-                  <h4 className="font-semibold text-base text-foreground group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-orange-500 group-hover:to-purple-600 transition-all duration-300">
-                    {item.title}
-                  </h4>
-                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{item.subtitle}</p>
-                  <p className="text-sm text-gray-600 dark:text-gray-300 mt-2 line-clamp-2">
-                    {item.description}
-                  </p>
-                  {/* Tech badges */}
-                  <div className="flex flex-wrap gap-1.5 mt-3">
-                    {item.techStack.slice(0, 3).map((tech) => (
-                      <span
-                        key={tech}
-                        className="text-[10px] px-2 py-0.5 rounded-full bg-black/[.05] dark:bg-white/[.08] text-gray-600 dark:text-gray-300 font-medium"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                    {item.techStack.length > 3 && (
-                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-black/[.05] dark:bg-white/[.08] text-gray-400 font-medium">
-                        +{item.techStack.length - 3}
-                      </span>
-                    )}
-                  </div>
-                </div>
-              </div>
-
-              {/* Click hint */}
-              <div className="absolute bottom-3 right-3 text-xs text-gray-400 dark:text-gray-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                Click for details →
-              </div>
-            </button>
-          ))}
+      <section id="projects" className="border-t border-current/10 pt-8">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+          <h2 className="text-2xl font-bold tracking-tight">Side projects</h2>
+          <div className="flex gap-1 text-sm">
+            {['All', 'Products', 'AI Lab'].map((label) => (
+              <button
+                key={label}
+                aria-pressed={filter === label}
+                onClick={() => setFilter(label)}
+                className="rounded-full px-4 py-1.5 hover:bg-black/5 aria-pressed:bg-[var(--accent)] aria-pressed:text-[#071323] dark:hover:bg-white/10"
+              >
+                {label}
+              </button>
+            ))}
+          </div>
         </div>
-      </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {projects
+            .filter((item) => filter === 'All' || item.category === filter)
+            .map((item) => (
+              <button
+                key={item.id}
+                onClick={() => setSelectedItem(item)}
+                className="group rounded-2xl border border-black/10 bg-white p-6 text-left transition hover:border-emerald-700 hover:shadow-sm dark:border-white/15 dark:hover:border-[var(--accent)] dark:bg-[#0c182b]"
+              >
+                <span className="flex items-center gap-3">
+                  <ProjectIcon
+                    project={item}
+                    className="grid h-11 w-11 place-items-center rounded-xl bg-stone-100 text-2xl"
+                    size={44}
+                  />
+                  <span className="text-lg font-bold tracking-tight">{item.title}</span>
+                  <span
+                    aria-hidden="true"
+                    className="ml-auto text-xl text-stone-400 group-hover:text-[var(--accent)]"
+                  >
+                    ↗
+                  </span>
+                </span>
+                <span className="my-4 block text-[15px] leading-6 text-stone-600 dark:text-[#94a9bd]">
+                  {item.subtitle}
+                </span>
+                <span className="flex flex-wrap gap-2">
+                  {item.techStack.slice(0, 3).map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded-md bg-stone-100 px-2 py-1 font-mono text-xs text-stone-600 dark:bg-white/10 dark:text-[#94a9bd]"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </span>
+              </button>
+            ))}
+        </div>
+      </section>
 
       {/* Detail Modal/Overlay */}
       {selectedItem && (

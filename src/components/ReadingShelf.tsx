@@ -105,15 +105,12 @@ export default function ReadingShelf() {
 
   return (
     <section
-      className="mt-8 w-full max-w-2xl min-w-0 border-t border-black/[.08] pt-7 dark:border-white/[.145]"
+      className="mt-8 w-full min-w-0 border-t border-black/[.08] pt-7 dark:border-white/[.145]"
       aria-labelledby="reading-heading"
     >
       <div className="mb-5 flex items-center justify-between gap-3">
         <div>
-          <h3
-            id="reading-heading"
-            className="text-sm font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400"
-          >
+          <h3 id="reading-heading" className="text-2xl font-bold tracking-tight">
             Reading
           </h3>
           <p className="mt-1.5 text-xs text-gray-500 dark:text-gray-400">

@@ -34,8 +34,9 @@ export default function ToolkitMenu() {
   return (
     <div className="relative" ref={menuRef}>
       <button
+        aria-expanded={isOpen}
         onClick={() => setIsOpen(!isOpen)}
-        className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-all flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44 gap-2 group"
+        className="flex items-center gap-1"
       >
         <span>Toolkit</span>
         <svg
@@ -49,7 +50,7 @@ export default function ToolkitMenu() {
       </button>
 
       {isOpen && (
-        <div className="absolute left-0 mt-2 w-64 rounded-xl border border-black/[.08] dark:border-white/[.145] bg-white/80 dark:bg-black/80 backdrop-blur-xl shadow-2xl z-50 overflow-hidden animate-in fade-in zoom-in duration-200 origin-top-left">
+        <div className="absolute right-0 mt-2 w-64 rounded-xl border border-black/[.08] dark:border-white/[.145] bg-white/80 dark:bg-black/80 backdrop-blur-xl shadow-2xl z-50 overflow-hidden animate-in fade-in zoom-in duration-200 origin-top-left">
           <div className="py-2">
             {toolkitOptions.map((option) => (
               <a
@@ -61,12 +62,7 @@ export default function ToolkitMenu() {
                 onClick={() => setIsOpen(false)}
               >
                 <span className="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center bg-foreground/5 text-foreground transition-colors group-hover:bg-foreground group-hover:text-background">
-                  <svg
-                    className="w-4 h-4"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -77,9 +73,7 @@ export default function ToolkitMenu() {
                 </span>
                 <div className="flex flex-col">
                   <span className="font-medium">{option.label}</span>
-                  <span className="text-[10px] text-gray-500 uppercase">
-                    {option.description}
-                  </span>
+                  <span className="text-[10px] text-gray-500 uppercase">{option.description}</span>
                 </div>
               </a>
             ))}

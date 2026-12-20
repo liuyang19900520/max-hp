@@ -54,8 +54,9 @@ export default function ResumeMenu() {
   return (
     <div className="relative" ref={menuRef}>
       <button
+        aria-expanded={isOpen}
         onClick={() => setIsOpen(!isOpen)}
-        className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-all flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44 gap-2 group"
+        className="flex items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-slate-950 hover:bg-[#88c9c1]"
       >
         <span>Resume</span>
         <svg
