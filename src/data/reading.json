@@ -1,6 +1,20 @@
 {
-  "syncedAt": "2026-12-16T09:22:54.131Z",
+  "syncedAt": "2026-12-23T04:39:23.016Z",
   "books": [
+    {
+      "id": "3300004362",
+      "title": "传统十论（增订珍藏版）",
+      "author": "秦晖",
+      "cover": "https://cdn.weread.qq.com/weread/cover/6/cpPlatform_3300004362/t6_cpPlatform_3300004362.jpg",
+      "url": "https://weread.qq.com/web/reader/e5d32570813ab6834g012b21"
+    },
+    {
+      "id": "920636",
+      "title": "激荡三十年：中国企业1978—2008（十年典藏版）（全2册）",
+      "author": "吴晓波",
+      "cover": "https://cdn.weread.qq.com/weread/cover/34/yuewen_920636/t6_yuewen_9206361701940275.jpg",
+      "url": "https://weread.qq.com/web/reader/d67323d05e0c3cd67b3b688"
+    },
     {
       "id": "40400963",
       "title": "茶馆（人文社·语文阅读推荐丛书）",
@@ -42,13 +56,6 @@
       "author": "[美]埃德加·斯诺",
       "cover": "https://cdn.weread.qq.com/weread/cover/1/cpplatform_7nq5tdweqwawkixr4kh21y/t6_cpplatform_7nq5tdweqwawkixr4kh21y1760090397.jpg",
       "url": "https://weread.qq.com/web/reader/3a5329a0813aba83bg011b29"
-    },
-    {
-      "id": "920636",
-      "title": "激荡三十年：中国企业1978—2008（十年典藏版）（全2册）",
-      "author": "吴晓波",
-      "cover": "https://cdn.weread.qq.com/weread/cover/34/yuewen_920636/t6_yuewen_9206361701940275.jpg",
-      "url": "https://weread.qq.com/web/reader/d67323d05e0c3cd67b3b688"
     },
     {
       "id": "3300197961",
@@ -1459,9 +1466,9 @@
     },
     {
       "id": "26435429",
-      "title": "檀香刑【中国诺奖得主代表作】",
+      "title": "甲乙丙丁【中国诺奖得主代表作】",
       "author": "莫言",
-      "cover": "https://cdn.weread.qq.com/weread/cover/81/yuewen_26435429/t6_yuewen_264354291701748545.jpg",
+      "cover": "https://cdn.weread.qq.com/weread/cover/81/yuewen_26435429/t6_yuewen_264354291797474333.jpg",
       "url": "https://weread.qq.com/web/reader/1e03256071935f651e0050c"
     },
     {
