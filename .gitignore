@@ -22,3 +22,8 @@ npm-debug.log*
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Original résumé downloads stay out of the public repository and static export.
+/documents/resume/
+/public/resume/*.pdf
+/public/resume/*.xlsx

@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import '@/styles/globals.css';
 
 export const metadata: Metadata = {
-  title: 'Ashwell | Software Engineer & Technical Lead',
-  description: 'Enterprise engineering, independent apps and AI experiments by Ashwell.',
+  title: 'Ashwell | Projects & Reading',
+  description: 'Explore Ashwell’s apps, AI experiments and public reading shelf.',
 };
 
 export const viewport = {
