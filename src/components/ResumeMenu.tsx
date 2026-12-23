@@ -17,18 +17,6 @@ const resumeOptions: ResumeOption[] = [
     lang: 'jp',
   },
   {
-    label: '履歴書 (PDF - JP)',
-    url: '/resume/履歴書_劉洋.pdf',
-    type: 'pdf',
-    lang: 'jp',
-  },
-  {
-    label: '職務経歴書 (PDF - JP)',
-    url: '/resume/職務経歴書_劉洋.pdf',
-    type: 'pdf',
-    lang: 'jp',
-  },
-  {
     label: 'HTML Version (EN)',
     url: '/resume/resume-en.html',
     type: 'html',

@@ -31,7 +31,7 @@ src/
 
 public/
 ├── *.png           architecture diagrams
-└── resume/         resume PDFs / HTML
+└── resume/         public HTML résumés
 ```
 
 ## Adding a project

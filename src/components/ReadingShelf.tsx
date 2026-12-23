@@ -114,7 +114,7 @@ export default function ReadingShelf() {
             Reading
           </h3>
           <p className="mt-1.5 text-xs text-gray-500 dark:text-gray-400">
-            {reading.books.length} books read
+            {reading.books.length} public books marked as finished
             <span className="mt-1 block text-[11px]">
               Last synced:{' '}
               <time dateTime={reading.syncedAt}>

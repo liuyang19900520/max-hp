@@ -38,18 +38,11 @@ export default function Home() {
       <main>
         <section className="relative flex flex-col-reverse md:flex-row items-center justify-between gap-4 py-12 md:py-20">
           <div className="max-w-[565px]">
-            <p className="accent font-mono text-xs font-semibold uppercase tracking-[.13em]">
-              Software Engineer &amp; Technical Lead
-            </p>
             <h1 className="my-5 text-[clamp(2.4rem,6vw,4.5rem)] font-bold leading-none tracking-[-.065em]">
               Hi, I’m Ashwell.
             </h1>
             <p className="text-base leading-relaxed text-stone-600 sm:text-lg dark:text-[#94a9bd]">
-              I build enterprise systems for <strong className="text-foreground">Rakuten</strong> in
-              Japan.
-            </p>
-            <p className="mt-3 text-base leading-relaxed text-stone-600 sm:text-lg dark:text-[#94a9bd]">
-              After hours, I refine my own apps and experiment with AI.
+              I build my own apps and experiment with AI.
             </p>
             <div className="mt-7 flex items-center gap-3">
               <ResumeMenu />
