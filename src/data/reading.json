@@ -1,6 +1,13 @@
 {
-  "syncedAt": "2026-12-24T01:00:32.784Z",
+  "syncedAt": "2026-12-25T00:58:02.263Z",
   "books": [
+    {
+      "id": "853116",
+      "title": "杀死一只知更鸟（同名电影原著）",
+      "author": "哈珀·李",
+      "cover": "https://cdn.weread.qq.com/weread/cover/32/YueWen_853116/t6_YueWen_853116.jpg",
+      "url": "https://weread.qq.com/web/reader/57e324b05d047c57ebe463e"
+    },
     {
       "id": "3300004362",
       "title": "传统十论（增订珍藏版）",
@@ -354,7 +361,7 @@
     {
       "id": "3300075047",
       "title": "雪国（川端康成作品系列）",
-      "author": "川端康成",
+      "author": "[日]川端康成",
       "cover": "https://cdn.weread.qq.com/weread/cover/49/cpplatform_mbrabt2hzcyfn5rfase2hn/t6_cpplatform_mbrabt2hzcyfn5rfase2hn1697708062.jpg",
       "url": "https://weread.qq.com/web/reader/2c132d10813ab83d0g017c24"
     },
@@ -1523,7 +1530,7 @@
     {
       "id": "650985",
       "title": "国富论",
-      "author": "亚当·斯密",
+      "author": "[英]亚当·斯密",
       "cover": "https://wfqqreader-1252317822.image.myqcloud.com/cover/985/650985/t6_650985.jpg",
       "url": "https://weread.qq.com/web/reader/6c4324d059eee96c43a4b3e"
     },
