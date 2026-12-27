@@ -28,6 +28,8 @@ export interface Project {
   externalUrl?: string;
   /** Label of the modal's link button, defaults to "Visit Project" */
   ctaLabel?: string;
+  /** Short label for a direct link in the Toolkit menu */
+  toolkitLabel?: string;
   /** Card icon */
   emoji: string;
   /** App icon path relative to public/; replaces the emoji when set */
@@ -37,6 +39,45 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    id: 'starwell',
+    category: 'AI Lab',
+    title: 'Starwell',
+    subtitle: 'An offline puzzle game that learns as it plays',
+    description: 'A falling-block game for iPhone with an on-device learning agent.',
+    detailDescription:
+      'Play a round yourself or hand the controls to a small neural network. Starwell explores two questions: where should the next piece land, and which piece would you choose if you could?',
+    techStack: ['iOS', 'Swift', 'Reinforcement learning'],
+    features: [
+      'Switch between manual play and the AI mid-game.',
+      'Compare a trained model with a simple rule-based player.',
+      'Train on your iPhone without a network connection.',
+    ],
+    externalUrl: 'https://github.com/liuyang19900520/TestTetris',
+    ctaLabel: 'View on GitHub',
+    iconImage: '/starwell-icon.png',
+    emoji: '🧩',
+  },
+  {
+    id: 'jev-lab',
+    category: 'AI Lab',
+    title: 'Super Mario Jev Lab',
+    subtitle: 'Watch a tiny AI play a platformer from pixels',
+    description: 'A browser demo of a local game agent that reads the screen.',
+    detailDescription:
+      'Watch a small neural network time its jumps by reading the pixels on screen. Switch to structured game data to see how the same level looks to an agent that knows exactly where the obstacles are.',
+    techStack: ['Python', 'Pygame', 'Computer vision'],
+    features: [
+      'Run the demo directly in your browser.',
+      'Compare pixel-based vision with structured game state.',
+      'Inspect the inputs and decisions as the agent plays.',
+    ],
+    externalUrl: 'https://liuyang19900520.github.io/super-mario-jev-test/',
+    ctaLabel: 'Try the demo',
+    toolkitLabel: 'Live AI demo',
+    iconImage: '/jev-icon.svg',
+    emoji: '🎮',
+  },
   {
     id: 'kage-loop',
     category: 'Products',
@@ -78,6 +119,7 @@ export const projects: Project[] = [
     externalUrl: 'https://github.com/liuyang19900520/arinoa',
     ctaLabel: 'View on GitHub',
     emoji: '📸',
+    iconImage: '/arinoa-icon.png',
   },
   {
     id: 'anwu-face',
@@ -99,29 +141,39 @@ export const projects: Project[] = [
     emoji: '🖼️',
   },
   {
-    id: 'nba-ai-agent',
-    category: 'AI Lab',
-    title: 'NBA AI Agent',
-    subtitle: 'AI-Powered Basketball Analytics',
-    description:
-      'An intelligent NBA analysis agent built with LangChain, capable of game predictions, lineup optimization, and real-time stats analysis.',
+    id: 'mvb-kings',
+    category: 'Products',
+    title: 'MVB&Kings',
+    subtitle: 'NBA scores, player stats and friendly competition',
+    description: 'Follow NBA games and compare picks with friends.',
     detailDescription:
-      'This NBA AI Agent leverages Large Language Models and the LangChain framework to provide intelligent basketball analytics. The agent can predict game outcomes, optimize team lineups using AI-driven analysis, and provide real-time leaderboard tracking. It integrates with NBA statistics APIs and uses LangSmith for monitoring and debugging agent performance.',
-    techStack: ['Next.js', 'LangChain', 'LangSmith', 'Python', 'FastAPI', 'AWS'],
+      'Check the NBA schedule, pick a lineup before tipoff and follow your players as the game unfolds. Once the final scores are in, compare results with friends.',
+    techStack: ['React', 'Taro', 'Supabase', 'TypeScript'],
     features: [
-      '🏀 AI Game Prediction - Predict NBA game results using multi-factor analysis',
-      '📊 1-Click Lineup Optimizer - AI-powered optimal lineup suggestions',
-      '🏆 Real-time Leaderboard - Player and team performance tracking',
-      '🤖 Agent Monitoring - LangSmith integration for performance debugging',
+      'Browse game schedules, live scores and box scores.',
+      'Pick players for upcoming games.',
+      'Review past games and compare standings.',
     ],
-    architectureImage: '/nba-agent-architecture.png',
-    externalUrl: 'https://nba-game.liuyang19900520.com/',
+    externalUrl: 'https://nbagames.liuyang19900520.com/',
+    ctaLabel: 'Open MVB&Kings',
+    toolkitLabel: 'NBA games and stats',
+    iconImage: '/nba-icon.png',
     emoji: '🏀',
-    designDecisions: [
-      'LangChain Agent framework for flexible tool orchestration',
-      'LangSmith integration for production monitoring & debugging',
-      'FastAPI backend with async endpoints for AI inference',
+  },
+  {
+    id: 'runmu',
+    category: 'Products',
+    title: 'Runmu · 润木',
+    subtitle: 'A personal research tool for long-term investing',
+    description: 'A private tool for comparing companies over time.',
+    detailDescription:
+      'I built Runmu to compare companies using the same rules each time. It brings cash flow and dividend history together in a report I can revisit as new figures come in.',
+    techStack: ['Python', 'JSON'],
+    features: [
+      'Compare cash flow and dividends over time.',
+      'Reproduce past results using the same inputs and rules.',
     ],
+    emoji: '🌱',
   },
   {
     id: 'words-maker',
@@ -150,7 +202,9 @@ export const projects: Project[] = [
       '🏗️ Infrastructure as Code - Terraform with S3 state, fully automated CI/CD',
     ],
     architectureImage: '/words-marker-architecture.png',
-    externalUrl: 'https://master.do1usm8cu9yli.amplifyapp.com/',
+    externalUrl: 'https://github.com/liuyang19900520/WordsMaker',
+    ctaLabel: 'View on GitHub',
+    iconImage: '/words-maker-icon.png',
     emoji: '📚',
     designDecisions: [
       'Serverless-first: Lambda + Function URL keeps costs near zero at low usage',

@@ -2,7 +2,11 @@
 
 import { useState, useRef, useEffect } from 'react';
 
+import Image from 'next/image';
+import { projects } from '@/data/projects';
+
 interface ToolkitOption {
+  icon: string;
   label: string;
   url: string;
   description: string;
@@ -12,8 +16,14 @@ const toolkitOptions: ToolkitOption[] = [
   {
     label: 'Wallet',
     url: 'https://wallet.liuyang19900520.com/',
-    description: 'Web3 Wallet',
+    description: 'Personal finance tracker',
+    icon: '/wallet-icon.svg',
   },
+  ...projects.flatMap(({ title, externalUrl, toolkitLabel, iconImage }) =>
+    externalUrl && toolkitLabel && iconImage
+      ? [{ label: title, url: externalUrl, description: toolkitLabel, icon: iconImage }]
+      : []
+  ),
 ];
 
 export default function ToolkitMenu() {
@@ -34,6 +44,9 @@ export default function ToolkitMenu() {
   return (
     <div className="relative" ref={menuRef}>
       <button
+        onKeyDown={(event) => {
+          if (event.key === 'Escape') setIsOpen(false);
+        }}
         aria-expanded={isOpen}
         onClick={() => setIsOpen(!isOpen)}
         className="flex items-center gap-1"
@@ -50,7 +63,7 @@ export default function ToolkitMenu() {
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-64 rounded-xl border border-black/[.08] dark:border-white/[.145] bg-white/80 dark:bg-black/80 backdrop-blur-xl shadow-2xl z-50 overflow-hidden animate-in fade-in zoom-in duration-200 origin-top-left">
+        <div className="absolute right-0 mt-2 w-64 max-w-[calc(100vw-3rem)] rounded-xl border border-black/[.08] dark:border-white/[.145] bg-white/80 dark:bg-[#0c182b] backdrop-blur-xl shadow-2xl z-50 overflow-hidden animate-in fade-in zoom-in duration-200 origin-top-left">
           <div className="py-2">
             {toolkitOptions.map((option) => (
               <a
@@ -61,19 +74,18 @@ export default function ToolkitMenu() {
                 className="flex items-center gap-3 px-4 py-3 text-sm hover:bg-black/5 dark:hover:bg-white/5 transition-colors group"
                 onClick={() => setIsOpen(false)}
               >
-                <span className="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center bg-foreground/5 text-foreground transition-colors group-hover:bg-foreground group-hover:text-background">
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"
-                    />
-                  </svg>
-                </span>
+                <Image
+                  src={option.icon}
+                  alt=""
+                  width={32}
+                  height={32}
+                  className="shrink-0 rounded-lg"
+                />
                 <div className="flex flex-col">
                   <span className="font-medium">{option.label}</span>
-                  <span className="text-[10px] text-gray-500 uppercase">{option.description}</span>
+                  <span className="text-xs text-gray-500 dark:text-[#94a9bd]">
+                    {option.description}
+                  </span>
                 </div>
               </a>
             ))}

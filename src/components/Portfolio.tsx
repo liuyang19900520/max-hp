@@ -17,10 +17,10 @@ function ProjectIcon({
     return (
       <Image
         src={project.iconImage}
-        alt={`${project.title} icon`}
+        alt=""
         width={size}
         height={size}
-        className="rounded-lg flex-shrink-0"
+        className="rounded-[22%] flex-shrink-0"
       />
     );
   }
@@ -93,7 +93,7 @@ export default function Portfolio() {
                 <span className="flex items-center gap-3">
                   <ProjectIcon
                     project={item}
-                    className="grid h-11 w-11 place-items-center rounded-xl bg-stone-100 text-2xl"
+                    className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-stone-100 text-2xl dark:bg-white/10"
                     size={44}
                   />
                   <span className="text-lg font-bold tracking-tight">{item.title}</span>
@@ -148,8 +148,8 @@ export default function Portfolio() {
                 ✕
               </button>
 
-              <div className="flex items-center gap-3 mt-2">
-                <ProjectIcon project={selectedItem} className="text-4xl" size={40} />
+              <div className="flex items-center gap-3 mt-2 pr-8">
+                <ProjectIcon project={selectedItem} className="text-4xl" size={44} />
                 <div>
                   <h2 className="text-2xl font-bold text-foreground">{selectedItem.title}</h2>
                   <p className="text-sm text-gray-500 dark:text-gray-400">
