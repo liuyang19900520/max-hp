@@ -204,7 +204,6 @@ export const projects: Project[] = [
     architectureImage: '/words-marker-architecture.png',
     externalUrl: 'https://github.com/liuyang19900520/WordsMaker',
     ctaLabel: 'View on GitHub',
-    iconImage: '/words-maker-icon.png',
     emoji: '📚',
     designDecisions: [
       'Serverless-first: Lambda + Function URL keeps costs near zero at low usage',
